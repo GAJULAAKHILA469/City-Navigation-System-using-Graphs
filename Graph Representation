@@ -1,0 +1,9 @@
+class Edge {
+    String destination;
+    int distance;
+
+    Edge(String destination, int distance) {
+        this.destination = destination;
+        this.distance = distance;
+    }
+}
