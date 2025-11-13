@@ -1,0 +1,71 @@
+import java.util.*;
+
+class Graph {
+    private Map<String, List<Edge>> map = new HashMap<>();
+
+    // Add a city
+    void addCity(String city) {
+        map.putIfAbsent(city, new ArrayList<>());
+    }
+
+    // Add a road between cities
+    void addRoad(String src, String dest, int distance) {
+        map.get(src).add(new Edge(dest, distance));
+        map.get(dest).add(new Edge(src, distance)); // For two-way road
+    }
+
+    // Display graph
+    void display() {
+        for (String city : map.keySet()) {
+            System.out.print(city + " -> ");
+            for (Edge e : map.get(city)) {
+                System.out.print(e.destination + "(" + e.distance + "km) ");
+            }
+            System.out.println();
+        }
+    }
+
+    // Dijkstra’s Algorithm
+    void shortestPath(String start, String end) {
+        Map<String, Integer> distances = new HashMap<>();
+        for (String city : map.keySet()) distances.put(city, Integer.MAX_VALUE);
+        distances.put(start, 0);
+
+        PriorityQueue<String> pq = new PriorityQueue<>(Comparator.comparingInt(distances::get));
+        pq.add(start);
+
+        Map<String, String> previous = new HashMap<>();
+        Set<String> visited = new HashSet<>();
+
+        while (!pq.isEmpty()) {
+            String current = pq.poll();
+            if (visited.contains(current)) continue;
+            visited.add(current);
+
+            for (Edge edge : map.get(current)) {
+                if (distances.get(current) + edge.distance < distances.get(edge.destination)) {
+                    distances.put(edge.destination, distances.get(current) + edge.distance);
+                    previous.put(edge.destination, current);
+                    pq.add(edge.destination);
+                }
+            }
+        }
+
+        // Print shortest path
+        if (distances.get(end) == Integer.MAX_VALUE) {
+            System.out.println("No route found from " + start + " to " + end);
+        } else {
+            System.out.println("Shortest distance: " + distances.get(end) + " km");
+            printPath(previous, start, end);
+        }
+    }
+
+    private void printPath(Map<String, String> previous, String start, String end) {
+        List<String> path = new ArrayList<>();
+        for (String at = end; at != null; at = previous.get(at)) {
+            path.add(at);
+        }
+        Collections.reverse(path);
+        System.out.println("Path: " + String.join(" → ", path));
+    }
+}
