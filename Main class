@@ -1,0 +1,27 @@
+public class CityNavigationSystem {
+    public static void main(String[] args) {
+        Graph g = new Graph();
+
+        // Adding cities
+        g.addCity("A");
+        g.addCity("B");
+        g.addCity("C");
+        g.addCity("D");
+        g.addCity("E");
+
+        // Adding roads
+        g.addRoad("A", "B", 4);
+        g.addRoad("A", "C", 2);
+        g.addRoad("B", "C", 1);
+        g.addRoad("B", "D", 5);
+        g.addRoad("C", "D", 8);
+        g.addRoad("C", "E", 10);
+        g.addRoad("D", "E", 2);
+
+        System.out.println("🗺️ City Map:");
+        g.display();
+
+        System.out.println("\n🚗 Finding shortest path from A to E:");
+        g.shortestPath("A", "E");
+    }
+}
